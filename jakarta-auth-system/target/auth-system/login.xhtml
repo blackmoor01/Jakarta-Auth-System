@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="content">
+            <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-center mb-6">Login to Your Account</h2>
+
+                <!-- Messages -->
+                <h:messages globalOnly="true" styleClass="mb-4" 
+                            infoClass="alert-success" errorClass="alert-error" warnClass="alert-warning"/>
+
+                <h:form id="loginForm" class="space-y-4">
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-gray-700 text-sm font-bold mb-2">
+                            Email Address
+                        </label>
+                        <h:inputText id="email" value="#{authController.email}" 
+                                     required="true" requiredMessage="Email is required"
+                                     styleClass="form-input" placeholder="Enter your email"/>
+                        <h:message for="email" styleClass="text-red-500 text-xs mt-1"/>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password" class="block text-gray-700 text-sm font-bold mb-2">
+                            Password
+                        </label>
+                        <h:inputSecret id="password" value="#{authController.password}" 
+                                       required="true" requiredMessage="Password is required"
+                                       styleClass="form-input" placeholder="Enter your password"/>
+                        <h:message for="password" styleClass="text-red-500 text-xs mt-1"/>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex items-center justify-between">
+                        <h:commandButton value="Sign In" action="#{authController.login}" 
+                                         class="btn-primary w-full"/>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="text-center mt-4">
+                        <p class="text-gray-600">
+                            Don't have an account? 
+                            <h:outputLink value="/register.xhtml" class="text-blue-600 hover:text-blue-800">
+                                Register here
+                            </h:outputLink>
+                        </p>
+                        <p class="text-gray-600 mt-2">
+                            <h:outputLink value="/forgot-password.xhtml" class="text-blue-600 hover:text-blue-800">
+                                Forgot your password?
+                            </h:outputLink>
+                        </p>
+                    </div>
+                </h:form>
+            </div>
+        </ui:define>
+    </ui:composition>
+</html>

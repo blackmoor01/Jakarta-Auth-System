@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="content">
+            <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-center mb-6">Create Your Account</h2>
+
+                <!-- Messages -->
+                <h:messages globalOnly="true" styleClass="mb-4" 
+                            infoClass="alert-success" errorClass="alert-error"/>
+
+                <h:form id="registerForm" class="space-y-4">
+                    <!-- First Name -->
+                    <div>
+                        <label for="firstName" class="block text-gray-700 text-sm font-bold mb-2">
+                            First Name
+                        </label>
+                        <h:inputText id="firstName" value="#{authController.firstName}" 
+                                     required="true" requiredMessage="First name is required"
+                                     styleClass="form-input" placeholder="Enter your first name"/>
+                        <h:message for="firstName" styleClass="text-red-500 text-xs mt-1"/>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div>
+                        <label for="lastName" class="block text-gray-700 text-sm font-bold mb-2">
+                            Last Name
+                        </label>
+                        <h:inputText id="lastName" value="#{authController.lastName}" 
+                                     required="true" requiredMessage="Last name is required"
+                                     styleClass="form-input" placeholder="Enter your last name"/>
+                        <h:message for="lastName" styleClass="text-red-500 text-xs mt-1"/>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-gray-700 text-sm font-bold mb-2">
+                            Email Address
+                        </label>
+                        <h:inputText id="email" value="#{authController.email}" 
+                                     required="true" requiredMessage="Email is required"
+                                     styleClass="form-input" placeholder="Enter your email"/>
+                        <h:message for="email" styleClass="text-red-500 text-xs mt-1"/>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password" class="block text-gray-700 text-sm font-bold mb-2">
+                            Password
+                        </label>
+                        <h:inputSecret id="password" value="#{authController.password}" 
+                                       required="true" requiredMessage="Password is required"
+                                       styleClass="form-input" placeholder="Enter your password"/>
+                        <h:message for="password" styleClass="text-red-500 text-xs mt-1"/>
+                        <p class="text-gray-500 text-xs mt-1">Must be at least 8 characters long</p>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div>
+                        <label for="confirmPassword" class="block text-gray-700 text-sm font-bold mb-2">
+                            Confirm Password
+                        </label>
+                        <h:inputSecret id="confirmPassword" value="#{authController.confirmPassword}" 
+                                       required="true" requiredMessage="Please confirm your password"
+                                       styleClass="form-input" placeholder="Confirm your password"/>
+                        <h:message for="confirmPassword" styleClass="text-red-500 text-xs mt-1"/>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div>
+                        <h:commandButton value="Create Account" action="#{authController.register}" 
+                                         class="btn-primary w-full"/>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="text-center mt-4">
+                        <p class="text-gray-600">
+                            Already have an account? 
+                            <h:outputLink value="/login.xhtml" class="text-blue-600 hover:text-blue-800">
+                                Login here
+                            </h:outputLink>
+                        </p>
+                    </div>
+                </h:form>
+            </div>
+        </ui:define>
+    </ui:composition>
+</html>

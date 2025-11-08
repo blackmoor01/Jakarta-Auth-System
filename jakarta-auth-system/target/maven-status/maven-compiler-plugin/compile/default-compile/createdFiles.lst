@@ -1,0 +1,7 @@
+com/mycompany/jakarta/auth/service/AuthenticationService.class
+com/mycompany/jakarta/auth/system/JakartaRestConfiguration.class
+com/mycompany/jakarta/auth/controller/AuthController.class
+com/mycompany/jakarta/auth/util/PasswordUtil.class
+com/mycompany/jakarta/auth/system/resources/JakartaEE10Resource.class
+com/mycompany/jakarta/auth/model/User.class
+com/mycompany/jakarta/auth/controller/SessionManager.class

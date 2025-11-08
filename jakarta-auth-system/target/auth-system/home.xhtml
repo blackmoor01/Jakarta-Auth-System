@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+    <h:head>
+        <title>Home - Auth System</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </h:head>
+    <h:body class="bg-gray-50 min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <h:outputLink value="home.xhtml" styleClass="text-xl font-bold text-blue-600">
+                            AuthSystem
+                        </h:outputLink>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <h:panelGroup rendered="#{sessionManager.loggedIn}">
+                            <span class="text-gray-700">#{sessionManager.welcomeMessage}</span>
+                            <h:commandButton value="Logout" action="#{authController.logout}" 
+                                             styleClass="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded ml-4"/>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{not sessionManager.loggedIn}">
+                            <h:outputLink value="login.xhtml" styleClass="text-gray-700 hover:text-blue-600 mr-4">
+                                Login
+                            </h:outputLink>
+                            <h:outputLink value="register.xhtml" 
+                                          styleClass="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                                Register
+                            </h:outputLink>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <h:panelGroup rendered="#{sessionManager.loggedIn}">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                        <h1 class="text-3xl font-bold text-gray-800 mb-4">
+                            #{sessionManager.welcomeMessage}
+                        </h1>
+                        <p class="text-gray-600 mb-4">
+                            Welcome to your dashboard! You have successfully authenticated using Jakarta EE.
+                        </p>
+
+                        <div class="bg-gray-50 rounded-lg p-4 mt-6">
+                            <h3 class="text-lg font-semibold mb-3">Your Profile Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="font-medium text-gray-700">Full Name:</label>
+                                    <p class="text-gray-900">#{sessionManager.currentUser.firstName} #{sessionManager.currentUser.lastName}</p>
+                                </div>
+                                <div>
+                                    <label class="font-medium text-gray-700">Email:</label>
+                                    <p class="text-gray-900">#{sessionManager.currentUser.email}</p>
+                                </div>
+                                <div>
+                                    <label class="font-medium text-gray-700">Last Login:</label>
+                                    <p class="text-gray-900">
+                                        <h:outputText value="#{sessionManager.currentUser.lastLogin}">
+                                            <f:convertDateTime pattern="MMM dd, yyyy 'at' HH:mm" timeZone="GMT"/>
+                                        </h:outputText>
+                                    </p>
+                                </div>
+                                <div>
+                                    <label class="font-medium text-gray-700">Member Since:</label>
+                                    <p class="text-gray-900">
+                                        <h:outputText value="#{sessionManager.currentUser.createdAt}">
+                                            <f:convertDateTime pattern="MMM dd, yyyy" timeZone="GMT"/>
+                                        </h:outputText>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="text-blue-600 mb-4">
+                                <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Secure Authentication</h3>
+                            <p class="text-gray-600">Powered by Jakarta EE with BCrypt password hashing</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="text-green-600 mb-4">
+                                <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">JPA Integration</h3>
+                            <p class="text-gray-600">Seamless database operations with Jakarta Persistence</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="text-purple-600 mb-4">
+                                <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Responsive Design</h3>
+                            <p class="text-gray-600">Beautiful UI with TailwindCSS</p>
+                        </div>
+                    </div>
+                </div>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{not sessionManager.loggedIn}">
+                <div class="max-w-2xl mx-auto text-center">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">Access Denied</h1>
+                    <p class="text-gray-600 mb-6">Please log in to access this page.</p>
+                    <h:outputLink value="login.xhtml" 
+                                  styleClass="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded">
+                        Go to Login
+                    </h:outputLink>
+                </div>
+            </h:panelGroup>
+        </main>
+    </h:body>
+</html>
